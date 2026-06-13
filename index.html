@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$KNOW </title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #110c06;
+      --parch:     #e2c98a;
+      --parch-dk:  #c8a85a;
+      --parch-lt:  #f0ddb0;
+      --ink:       #1e0f03;
+      --ink2:      #3a2010;
+      --red:       #7a1f1f;
+      --gold:      #b8860b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Cinzel', serif;
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ─────────────────────────────────── */
+    .ticker-wrap {
+      background: var(--red);
+      overflow: hidden;
+      padding: 8px 0;
+      border-bottom: 2px solid #5a1010;
+    }
+    .ticker {
+      display: flex;
+      white-space: nowrap;
+      animation: tick 32s linear infinite;
+    }
+    .ticker span {
+      display: inline-block;
+      padding: 0 32px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      color: var(--parch-lt);
+    }
+    @keyframes tick {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0d0803;
+      border-bottom: 1px solid #3a2a10;
+      padding: 0 48px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--parch);
+      letter-spacing: .1em;
+    }
+    nav a {
+      color: var(--parch);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: .18em;
+      opacity: .65;
+      margin: 0 18px;
+      transition: opacity .2s;
+    }
+    nav a:hover { opacity: 1; }
+    .hdr-right { display: flex; align-items: center; gap: 14px; }
+
+    .socials { display: flex; gap: 8px; }
+    .socials a {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(226,201,138,.3);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--parch);
+      text-decoration: none;
+      opacity: .7;
+      transition: opacity .2s, border-color .2s;
+    }
+    .socials a:hover { opacity: 1; border-color: var(--parch); }
+    .socials svg { width: 14px; height: 14px; }
+
+    .btn {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: .2em;
+      padding: 9px 22px;
+      background: var(--red);
+      color: var(--parch-lt);
+      border: 1px solid #9a2f2f;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn:hover { background: #9a2020; }
+
+    /* ── HERO ───────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 32px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* video background */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: .45;
+    }
+
+    /* dark overlay over video */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(17,12,6,.55) 0%,
+        rgba(17,12,6,.3) 50%,
+        rgba(17,12,6,.7) 100%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* faint column texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(226,201,138,.015) 0px,
+        rgba(226,201,138,.015) 1px,
+        transparent 1px,
+        transparent 80px
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* hero content above video */
+    .hero > *:not(.hero-video):not(.hero-overlay) {
+      position: relative;
+      z-index: 3;
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: .45em;
+      color: var(--parch-dk);
+      opacity: .7;
+      margin-bottom: 28px;
+    }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(64px, 16vw, 200px);
+      font-weight: 900;
+      color: var(--parch);
+      line-height: .9;
+      margin-bottom: 24px;
+      /* carved look */
+      text-shadow:
+        0 2px 0 rgba(0,0,0,.8),
+        0 -1px 0 rgba(255,220,130,.15);
+    }
+    .hero-quote {
+      font-size: clamp(13px, 2vw, 19px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--parch);
+      opacity: .5;
+      letter-spacing: .1em;
+      margin-bottom: 60px;
+    }
+
+    /* CA */
+    .ca-wrap {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid rgba(226,201,138,.25);
+      margin-bottom: 36px;
+    }
+    .ca-label {
+      padding: 12px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .3em;
+      color: var(--parch-dk);
+      background: rgba(226,201,138,.06);
+      border-right: 1px solid rgba(226,201,138,.2);
+      display: flex; align-items: center;
+    }
+    .ca-addr {
+      padding: 12px 18px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: var(--parch);
+      opacity: .6;
+      display: flex; align-items: center;
+      word-break: break-all;
+    }
+    .ca-copy {
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(226,201,138,.2);
+      color: var(--parch-dk);
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .ca-copy:hover { background: rgba(226,201,138,.08); color: var(--parch-lt); }
+    .ca-copy.ok { background: #2d5a2d; color: #a8e6a8; }
+
+    .btn-hero {
+      font-size: 13px;
+      padding: 14px 44px;
+      letter-spacing: .25em;
+    }
+
+    /* ── SECTION ────────────────────────────────── */
+    section { padding: 90px 48px; }
+
+    .sec-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .sec-head h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(22px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--parch);
+      letter-spacing: .08em;
+      margin-bottom: 12px;
+    }
+    /* ornamental rule */
+    .rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--parch-dk);
+      opacity: .5;
+    }
+    .rule::before,
+    .rule::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: var(--parch-dk);
+    }
+    .rule-glyph { font-size: 16px; }
+
+    /* ── PARCHMENT CARD ─────────────────────────── */
+    .scroll {
+      background: var(--parch);
+      padding: 36px 32px;
+      position: relative;
+      color: var(--ink);
+      /* aged paper effect */
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      box-shadow:
+        inset 0 0 40px rgba(100,60,0,.18),
+        4px 6px 24px rgba(0,0,0,.7);
+      /* darkened edges to fake aged burn */
+      --edge: rgba(90,50,0,.22);
+    }
+    .scroll::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 120% 120% at 50% 50%, transparent 55%, var(--edge) 100%);
+      pointer-events: none;
+    }
+    .scroll-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .35em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: .8;
+    }
+    .scroll h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      letter-spacing: .04em;
+    }
+    .scroll p {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--ink2);
+      font-weight: 400;
+    }
+    .scroll-num {
+      position: absolute;
+      top: 12px; right: 18px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: .07;
+      line-height: 1;
+    }
+
+    /* ── ABOUT ──────────────────────────────────── */
+    #about { background: #0d0803; }
+
+    .quote-scroll {
+      background: var(--parch);
+      padding: 52px 56px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 52px;
+      position: relative;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      box-shadow:
+        inset 0 0 60px rgba(100,60,0,.22),
+        6px 10px 36px rgba(0,0,0,.8);
+    }
+    .quote-scroll::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 120% 120% at 50% 50%, transparent 50%, rgba(90,50,0,.2) 100%);
+      pointer-events: none;
+    }
+    /* top & bottom ornamental lines */
+    .quote-scroll::before {
+      content: '— ✦ ✦ ✦ —';
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: .3em;
+      color: var(--red);
+      opacity: .5;
+    }
+    .quote-scroll blockquote {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 2.5vw, 24px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      padding-top: 8px;
+    }
+    .quote-scroll cite {
+      font-size: 11px;
+      letter-spacing: .25em;
+      color: var(--red);
+      opacity: .8;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* ── HOW TO BUY ─────────────────────────────── */
+    #how-to-buy { background: var(--bg); }
+
+    .htb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      max-width: 1040px;
+      margin: 0 auto 48px;
+    }
+    .htb-grid .scroll {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .step-no {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--red);
+      opacity: .25;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 860px) {
+      .htb-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .htb-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── GALLERY ────────────────────────────────── */
+    #gallery { background: #0d0803; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    @media (max-width: 720px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .gal-scroll {
+      background: var(--parch);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+      box-shadow:
+        inset 0 0 40px rgba(100,60,0,.18),
+        4px 6px 20px rgba(0,0,0,.7);
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s;
+    }
+    .gal-scroll:hover { transform: translateY(-4px); }
+    .gal-scroll::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 120% 120% at 50% 50%, transparent 50%, rgba(90,50,0,.2) 100%);
+      pointer-events: none;
+    }
+    .gal-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: #d4b870;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+      position: relative; z-index: 1;
+      object-fit: contain;
+    }
+    .gal-caption {
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      color: var(--ink);
+      border-top: 1px solid rgba(90,50,0,.25);
+      position: relative; z-index: 1;
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      background: #0d0803;
+      border-top: 1px solid #2a1a06;
+      padding: 48px 48px 32px;
+      text-align: center;
+    }
+    .foot-logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--parch);
+      margin-bottom: 6px;
+    }
+    .foot-q {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--parch);
+      opacity: .35;
+      margin-bottom: 24px;
+      letter-spacing: .08em;
+    }
+    .foot-socials {
+      display: flex; justify-content: center; gap: 10px;
+      margin-bottom: 24px;
+    }
+    .foot-socials a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(226,201,138,.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--parch); opacity: .55;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .foot-socials a:hover { opacity: 1; }
+    .foot-socials svg { width: 14px; height: 14px; }
+    .foot-disc {
+      font-size: 11px;
+      color: var(--parch);
+      opacity: .25;
+      line-height: 1.7;
+      letter-spacing: .04em;
+    }
+
+    /* ── TOAST ──────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--parch);
+      color: var(--ink);
+      padding: 10px 28px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+      z-index: 9999;
+      pointer-events: none;
+      border: 1px solid var(--parch-dk);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      header { padding: 0 16px; }
+      nav { display: none; }
+      section { padding: 56px 16px; }
+      .hero { padding: 60px 16px; }
+      .ca-addr { font-size: 10px; }
+      .quote-scroll { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>$KNOW &nbsp;✦&nbsp; CHART GOING UP? I KNOW NOTHING &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; SOCRATES CHECKED THE RSI — STILL CLUELESS &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; THE ORACLE SAID BUY &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; NO ONE KNOWS WHERE THE CHART GOES &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; SOCRATES LONGED THE BOTTOM AND WAS LIQUIDATED &nbsp;✦&nbsp; </span>
+    <span>$KNOW &nbsp;✦&nbsp; CHART GOING UP? I KNOW NOTHING &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; SOCRATES CHECKED THE RSI — STILL CLUELESS &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; THE ORACLE SAID BUY &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; NO ONE KNOWS WHERE THE CHART GOES &nbsp;✦&nbsp; $KNOW &nbsp;✦&nbsp; SOCRATES LONGED THE BOTTOM AND WAS LIQUIDATED &nbsp;✦&nbsp; </span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">$KNOW</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#how-to-buy">How to Buy</a>
+    <a href="#gallery">Gallery</a>
+  </nav>
+  <div class="hdr-right">
+    <div class="socials">
+      <a href="#" target="_blank" aria-label="Twitter">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="#" target="_blank" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      </a>
+      <a href="#" target="_blank" aria-label="Dexscreener">
+        <img src="dexscreener.png" style="width:14px;height:14px;object-fit:contain;opacity:.7;transition:opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=.7">
+      </a>
+    </div>
+    <a href="#" class="btn">BUY $KNOW</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="bg1fr.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <p class="hero-eyebrow">SOCRATES STARED AT THE CHART AND SAID NOTHING</p>
+  <h1 class="hero-title">$KNOW</h1>
+  <p class="hero-quote">"I have studied every candle. I know nothing about where it goes next."</p>
+
+  <div class="ca-wrap">
+    <span class="ca-label">CA</span>
+    <span class="ca-addr" id="ca-text">KNOWxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+    <button class="ca-copy" id="copy-btn" onclick="copyCA()">COPY</button>
+  </div>
+
+  <a href="#" class="btn btn-hero">BUY $KNOW NOW</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head">
+    <h2>About $KNOW</h2>
+    <div class="rule"><span class="rule-glyph">✦</span></div>
+  </div>
+
+  <div class="quote-scroll">
+    <blockquote>"I have drawn trend lines on stone tablets, consulted the Oracle at Delphi, and sacrificed a bull to the gods of liquidity. The chart moves where it pleases. I know nothing."</blockquote>
+    <cite>— Socrates, Trader, 470–399 BC &nbsp;·&nbsp; $KNOW, 2026–∞</cite>
+  </div>
+
+  <div class="about-grid">
+    <div class="scroll">
+      <div class="scroll-num">I</div>
+      <div class="scroll-badge">The Trader</div>
+      <h3>Socrates at the Chart</h3>
+      <p>He spent 40 years studying price action in the Agora. Drew support levels in the sand. Watched them get blown through every time. His conclusion: no one knows where the candle closes next.</p>
+    </div>
+    <div class="scroll">
+      <div class="scroll-num">II</div>
+      <div class="scroll-badge">The Wisdom</div>
+      <h3>Honesty Is the Edge</h3>
+      <p>Every analyst claims to know the direction. Socrates claimed nothing. That made him the wisest trader in Athens — and the only one who never rage-posted his losing calls.</p>
+    </div>
+   
+  </div>
+</section>
+
+<!-- HOW TO BUY -->
+<section id="how-to-buy">
+  <div class="sec-head">
+    <h2>How to Buy</h2>
+    <div class="rule"><span class="rule-glyph">✦</span></div>
+  </div>
+
+  <div class="htb-grid">
+    <div class="scroll">
+      <div class="step-no">I</div>
+      <div class="scroll-badge">Step One</div>
+      <h3>Get a Wallet</h3>
+      <p>Download Phantom.</p>
+    </div>
+    <div class="scroll">
+      <div class="step-no">II</div>
+      <div class="scroll-badge">Step Two</div>
+      <h3>Get Some SOL</h3>
+      <p>Buy SOL on any exchange.</p>
+    </div>
+    <div class="scroll">
+      <div class="step-no">III</div>
+      <div class="scroll-badge">Step Three</div>
+      <h3>Open Jupiter</h3>
+      <p>Go to jup.ag, paste CA.</p>
+    </div>
+    <div class="scroll">
+      <div class="step-no">IV</div>
+      <div class="scroll-badge">Step Four</div>
+      <h3>Swap for $KNOW</h3>
+      <p>Everyone knows what happens next.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;">
+    <a href="#" class="btn btn-hero">BUY $KNOW</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="sec-head">
+    <h2>Gallery</h2>
+    <div class="rule"><span class="rule-glyph">✦</span></div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gal-scroll">
+      <img src="img1.jpg" class="gal-img">
+      <div class="gal-caption">SOCRATES LONGED THE TOP</div>
+    </div>
+    <div class="gal-scroll">
+      <img src="img2.jpg" class="gal-img">
+      <div class="gal-caption">THE AGORA TRADING FLOOR</div>
+    </div>
+    <div class="gal-scroll">
+      <img src="img3.jpg" class="gal-img">
+      <div class="gal-caption">HIS LOSING TRADE JOURNAL</div>
+    </div>
+    <div class="gal-scroll">
+      <img src="img4.jpg" class="gal-img">
+      <div class="gal-caption">ORACLE SAID BUY</div>
+    </div>
+    <div class="gal-scroll">
+      <img src="img5.jpg" class="gal-img">
+      <div class="gal-caption">THE CHART HE COULD NOT READ</div>
+    </div>
+    <div class="gal-scroll">
+      <img src="img6.jpg" class="gal-img">
+      <div class="gal-caption">$KNOW — STILL HOLDING</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">$KNOW</div>
+  <p class="foot-q">"I have stared at this chart for hours. It will do whatever it wants." — Socrates, Trader</p>
+  <div class="foot-socials">
+    <a href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.737-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <a href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <a href="#" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.082.114 18.104.134 18.12a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+    </a>
+  </div>
+  <p class="foot-disc">
+    $KNOW is a meme coin with no intrinsic value or expectation of financial return.<br>
+    Not financial advice. Socrates was not a financial advisor either — and Athens sentenced him to death anyway.<br>
+    © 2026 $KNOW — Nobody Knows Where the Chart Goes.
+  </p>
+</footer>
+
+<div class="toast" id="toast">CA COPIED</div>
+
+<script>
+  const CONTRACT = 'KNOWxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+
+  function copyCA() {
+    navigator.clipboard.writeText(CONTRACT).then(() => {
+      const btn   = document.getElementById('copy-btn');
+      const toast = document.getElementById('toast');
+      btn.textContent = 'COPIED';
+      btn.classList.add('ok');
+      toast.classList.add('show');
+      setTimeout(() => {
+        btn.textContent = 'COPY';
+        btn.classList.remove('ok');
+        toast.classList.remove('show');
+      }, 2200);
+    }).catch(() => {
+      const el = document.createElement('textarea');
+      el.value = CONTRACT;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    });
+  }
+</script>
+</body>
+</html>
